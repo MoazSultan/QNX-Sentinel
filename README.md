@@ -37,35 +37,15 @@ Built for the \*\*QNX Global Hackathon 2026\*\* (Developer Tooling \& Host Tools
 
 
 ```mermaid
-
-flowchart LR
-
-&#x20;   H\["Windows 11 host<br/>QNX Momentics IDE 8.0 + QNX SDP 8.0"]
-
-&#x20;   B\["QNX\_Sentinel executable<br/>(x86\_64, built with qcc)"]
-
-&#x20;   H -->|cross-compile| B
-
-&#x20;   H -->|"mkqnximage --type=vbox"| VM
-
-&#x20;   B -->|"run from Momentics"| VM
-
-&#x20;   subgraph VM\["QNX OS 8.0 virtual machine (VirtualBox)"]
-
-&#x20;       M\["main: system info (uname)"]
-
-&#x20;       MEM\["memory.c: /proc + syspage"]
-
-&#x20;       PRC\["processes.c: /proc/pid/ctl + devctl"]
-
-&#x20;       REP\["report.c: /tmp/sentinel\_report.txt"]
-
-&#x20;       M --> MEM --> PRC --> REP
-
-&#x20;   end
-
+flowchart TD
+    A["Windows 11 host: QNX Momentics IDE 8.0 and QNX SDP 8.0"] -->|cross-compile with qcc| B["QNX Sentinel executable, x86-64"]
+    A -->|mkqnximage vbox| VM
+    B -->|run from Momentics| VM
+    subgraph VM["QNX OS 8.0 virtual machine on VirtualBox"]
+        direction TB
+        M1["main: system info via uname"] --> M2["memory: /proc and syspage"] --> M3["processes: /proc/pid/ctl and devctl"] --> M4["report: health report file in /tmp"]
+    end
 ```
-
 
 
 \## Demo results (captured on QNX 8.0.0, x86\_64)
