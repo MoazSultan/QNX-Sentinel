@@ -56,15 +56,14 @@ Healthy system:
 
 
 
-!\[Healthy](docs/proof-healthy.png)
-
+<img src="https://raw.githubusercontent.com/MoazSultan/QNX-Sentinel/main/docs/proof-healthy.png" width="800" alt="Healthy system">
 
 
 Two CPU-heavy processes started on purpose, triggering alerts:
 
 
 
-!\[Alert](docs/proof-alert.png)
+<img src="https://raw.githubusercontent.com/MoazSultan/QNX-Sentinel/main/docs/proof-alert.png" width="800" alt="CPU alert">
 
 
 
